@@ -11,5 +11,5 @@ public sealed class EquipmentStatusDto
 
     public EquipmentStatusType Status { get; init; } = EquipmentStatusType.Unknown;
 
-    public decimal PowerConsumption { get; init; } = default(decimal);
+    public string PowerConsumption { get; init; } = string.Empty;
 }

@@ -1,7 +1,9 @@
 ﻿using Data.Context;
+using Data.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Services.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -17,6 +19,8 @@ public static class ServiceCollectionExtensions
         services.AddDbContext<EnergyDbContext>(options =>
             options.UseSqlServer(
                 configuration.GetConnectionString("DefaultConnection")));
+
+        services.AddScoped<IEnergyRepository, EnergyRepository>();
 
         return services;
     }
